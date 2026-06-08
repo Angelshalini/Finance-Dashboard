@@ -1,0 +1,564 @@
+/* ═══════════════════════════════════════
+   SettingsPage.css
+═══════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Root ── */
+.st-root {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: url(../assets/images/images/dashboard-bg\ .png) center/cover no-repeat fixed;
+}
+
+/* ══════════ SIDEBAR ══════════ */
+.st-sidebar {
+  width: 200px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0947f0 0%, #0c56f5 35%, #4F46E5 65%, #5d0bec 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 20px;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+}
+
+.st-sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: #ffffff;
+  border-radius: 16px 16px 0 0;
+}
+
+.st-logo-img {
+  width: 130px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.st-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 0 0;
+}
+
+.st-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(255,255,255,0.65);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  text-align: left;
+}
+
+.st-nav-item:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.st-nav-item--active {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-weight: 600;
+}
+
+.st-nav-item--active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: #ffffff;
+  border-radius: 0 4px 4px 0;
+}
+
+.st-nav-icon {
+  font-size: 16px;
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.12);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.st-nav-item--active .st-nav-icon {
+  background: rgba(255,255,255,0.25);
+}
+
+.st-nav-label { font-size: 13px; }
+
+.st-logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 24px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.75);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s;
+  margin-top: 8px;
+}
+.st-logout:hover { color: #fff; }
+
+/* ══════════ MAIN ══════════ */
+.st-main {
+  margin-left: 200px;
+  flex: 1;
+  padding: 20px 24px;
+  overflow-y: auto;
+}
+
+/* ── Top Bar ── */
+.st-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.st-page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.st-page-sub {
+  font-size: 13px;
+  color: #6B7280;
+  margin-top: 2px;
+}
+
+.st-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.st-share-btn {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: #EDE9FE;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #6C4CF1;
+}
+
+.st-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #6C4CF1;
+}
+
+.st-username {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* ── Two Column Layout ── */
+.st-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+  align-items: start;
+}
+
+.st-two-col--bottom {
+  margin-bottom: 20px;
+}
+
+.st-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Card ── */
+.st-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.st-card--full {
+  margin-bottom: 20px;
+}
+
+.st-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 20px;
+}
+
+.st-card-sub {
+  font-size: 13px;
+  color: #6B7280;
+  margin-bottom: 16px;
+}
+
+/* ── Avatar Row ── */
+.st-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.st-profile-avatar {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #6C4CF1;
+  flex-shrink: 0;
+}
+
+.st-update-btn {
+  background: linear-gradient(135deg, #6C4CF1, #9747FF);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  display: block;
+  margin-bottom: 6px;
+  transition: opacity 0.2s;
+}
+.st-update-btn:hover { opacity: 0.88; }
+
+.st-avatar-hint {
+  font-size: 11px;
+  color: #9CA3AF;
+}
+
+/* ── Fields ── */
+.st-field {
+  margin-bottom: 16px;
+}
+
+.st-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.st-input {
+  width: 100%;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  color: #111827;
+  background: #F9FAFB;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.st-input:focus {
+  border-color: #6C4CF1;
+  background: #fff;
+}
+
+/* ── Save Changes Button ── */
+.st-save-btn {
+  background: linear-gradient(135deg, #6C4CF1, #9747FF);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  margin-top: 4px;
+}
+.st-save-btn:hover { opacity: 0.88; }
+
+/* ── Password Field ── */
+.st-pwd-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.st-input--pwd {
+  padding-right: 44px;
+}
+
+.st-eye-btn {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: #9CA3AF;
+  padding: 0;
+  line-height: 1;
+}
+
+/* ── Change Password Button ── */
+.st-change-pwd-btn {
+  background: linear-gradient(135deg, #6C4CF1, #9747FF);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  margin-top: 4px;
+}
+.st-change-pwd-btn:hover { opacity: 0.88; }
+
+/* ══════════ TOGGLE SWITCH ══════════ */
+.st-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.st-toggle-label {
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+  min-width: 28px;
+}
+
+.st-toggle {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  border-radius: 99px;
+  background: #D1D5DB;
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.st-toggle--on {
+  background: #10B981;
+}
+
+.st-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  transition: left 0.25s;
+}
+
+.st-toggle--on .st-toggle-thumb {
+  left: 25px;
+}
+
+/* ── Currency ── */
+.st-currency-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.st-select {
+  border: 1.5px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  color: #111827;
+  background: #F9FAFB;
+  outline: none;
+  cursor: pointer;
+  min-width: 130px;
+  transition: border-color 0.2s;
+}
+.st-select:focus { border-color: #6C4CF1; }
+
+/* ── General Settings Rows ── */
+.st-general-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.st-general-row:last-child { border-bottom: none; }
+
+.st-general-label {
+  font-size: 14px;
+  color: #111827;
+  font-weight: 500;
+}
+
+.st-general-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── Export / Danger Buttons ── */
+.st-export-btn {
+  background: linear-gradient(135deg, #6C4CF1, #9747FF);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.st-export-btn:hover { opacity: 0.88; }
+
+.st-danger-btn {
+  background: #F43F5E;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.st-danger-btn:hover { opacity: 0.88; }
+
+/* ── Footer ── */
+.st-footer {
+  text-align: center;
+  padding: 16px 0 8px;
+  font-size: 12px;
+  color: #9CA3AF;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.st-footer-links {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.st-footer-links span {
+  cursor: pointer;
+  color: #6B7280;
+  transition: color 0.2s;
+}
+.st-footer-links span:hover { color: #6C4CF1; }
+
+/* ══════════ CHANGE PASSWORD MODAL ══════════ */
+.st-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.st-modal {
+  background: #fff;
+  border-radius: 20px;
+  padding: 36px 40px;
+  width: 480px;
+  max-width: 95vw;
+  box-shadow: 0 8px 40px rgba(108,76,241,0.18);
+}
+
+.st-modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.st-pwd-msg {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.st-pwd-msg--ok  { background: #D1FAE5; color: #065F46; }
+.st-pwd-msg--err { background: #FFE4E6; color: #9F1239; }
+
+.st-save-pwd-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #6C4CF1, #9747FF);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  margin-top: 8px;
+}
+.st-save-pwd-btn:hover { opacity: 0.88; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .st-two-col { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .st-sidebar { width: 60px; }
+  .st-nav-label,
+  .st-logout span:last-child { display: none; }
+  .st-main { margin-left: 60px; padding: 16px; }
+}

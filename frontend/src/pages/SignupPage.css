@@ -1,0 +1,505 @@
+/* ============================================================
+   SIGNUP PAGE — Vetri FinTrack  |  Poppins font
+   ============================================================ */
+
+/* ── Page wrapper ── */
+.sp-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(
+    135deg,
+    #4c1d95 0%,
+    #7c3aed 25%,
+    hsl(333, 85%, 66%) 75%,
+    oklab(65.95299999999999% 0.19952 0.027) 100%
+  );
+}
+
+/* ── Main card ── */
+.sp-card {
+  width: 100%;
+  max-width: 900px;
+  background: #ffffff;
+  border-radius: 30px;
+  box-shadow: 0px 20px 60px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  min-height:640px;
+}
+
+/* ════════════════════════════════
+   LEFT — FORM SECTION
+════════════════════════════════ */
+.sp-form-section {
+  width: 45%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+  box-sizing: border-box;
+}
+
+.sp-form-inner {
+  width: 100%;
+}
+
+/* Title */
+.sp-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.2;
+  margin: 0 0 4px 0;
+}
+
+/* Subtitle */
+.sp-subtitle {
+  font-size: 15px;
+  font-weight: 400;
+  color: #717171;
+  margin: 0 0 24px 0;
+}
+
+/* ── Form ── */
+.sp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Field group ── */
+.sp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Label */
+.sp-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.sp-req {
+  color: #F43F5E;
+  margin-left: 2px;
+}
+
+/* Input wrapper */
+.sp-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Icon inside input */
+.sp-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 15px;
+  color: #B9A9F6;
+  pointer-events: none;
+  transition: color 0.2s;
+  z-index: 1;
+}
+
+/* Input */
+.sp-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 42px;
+  border: 1.5px solid #D3D3D3;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #0F172A;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  box-sizing: border-box;
+}
+
+.sp-input::placeholder {
+  color: #A1A1AA;
+  font-weight: 400;
+}
+
+.sp-input:focus {
+  border-color: #6C4CF1;
+  box-shadow: 0 0 0 3px rgba(108, 76, 241, 0.12);
+}
+
+.sp-input-wrap:focus-within .sp-icon {
+  color: #6C4CF1;
+}
+
+.sp-field--error .sp-input {
+  border-color: #F43F5E;
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.1);
+}
+
+.sp-input--pw {
+  padding-right: 46px;
+}
+
+/* Eye toggle */
+.sp-eye {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #A1A1AA;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  transition: color 0.2s;
+  z-index: 1;
+}
+
+.sp-eye:hover {
+  color: #6C4CF1;
+}
+
+/* Error message */
+.sp-err {
+  font-size: 11px;
+  color: #F43F5E;
+  padding-left: 4px;
+}
+
+/* ── Sign Up button ── */
+.sp-btn-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.sp-btn {
+  width: 200px;
+  height: 52px;
+  background: linear-gradient(135deg, #6C4CF1 0%, #9747FF 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(108, 76, 241, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.2s;
+}
+
+.sp-btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+/* Spinner */
+.sp-spinner-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sp-spinner {
+  width: 17px;
+  height: 17px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: sp-spin 0.7s linear infinite;
+}
+
+@keyframes sp-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Login link ── */
+.sp-login-text {
+  text-align: center;
+  font-size: 13px;
+  color: #717171;
+}
+
+.sp-login-link {
+  color: #F43F5E;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sp-login-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Divider ── */
+.sp-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sp-divider-line {
+  flex: 1;
+  height: 1px;
+  background: #D3D3D3;
+}
+
+.sp-divider-or {
+  font-size: 12px;
+  color: #717171;
+  white-space: nowrap;
+}
+
+/* ── Google button ── */
+.sp-google-btn {
+  width: 100%;
+  height: 50px;
+  background: #ffffff;
+  border: 1.5px solid #D3D3D3;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #0F172A;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sp-google-btn:hover {
+  border-color: #B9A9F6;
+}
+
+/* ── Footer text ── */
+.sp-footer {
+  text-align: center;
+  font-size: 11px;
+  color: #A1A1AA;
+  line-height: 1.6;
+}
+
+.sp-footer-link {
+  color: #6C4CF1;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.sp-footer-link:hover {
+  text-decoration: underline;
+}
+
+/* ════════════════════════════════
+   RIGHT — ILLUSTRATION SECTION (55%)
+════════════════════════════════ */
+.sp-illus-section {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #F3E8FF 0%, #FCE7F3 100%);
+  overflow: hidden;
+  padding: 32px 24px;
+  box-sizing: border-box;
+}
+
+/* Subtle glow overlay */
+.sp-illus-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 55% 40%, rgba(185, 169, 246, 0.3) 0%, transparent 65%),
+    radial-gradient(ellipse at 35% 70%, rgba(244, 63, 94, 0.08) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Logo — top right ── */
+.sp-logo {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.sp-logo-img {
+  width: 220px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.sp-logo-text {
+  display: none;
+}
+
+.sp-logo-vetri {
+  color: #0F172A;
+}
+
+.sp-logo-fin {
+  color: #F43F5E;
+}
+
+/* ── Illustration wrapper ── */
+.sp-illus-wrap {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Illustration image ── */
+.sp-illus-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 16px 40px rgba(108, 76, 241, 0.15));
+}
+
+/* ════════════════════════════════
+   RESPONSIVE
+════════════════════════════════ */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .sp-card {
+    max-width: 700px;
+  }
+
+  .sp-form-section {
+    padding: 36px 28px;
+  }
+
+  .sp-title {
+    font-size: 22px;
+  }
+}
+
+/* Small tablet / mobile */
+@media (max-width: 680px) {
+  .sp-page {
+    padding: 16px 10px;
+    align-items: flex-start;
+  }
+
+  .sp-card {
+    flex-direction: column;
+    max-width: 480px;
+    margin: 0 auto;
+    border-radius: 20px;
+    min-height: unset;
+  }
+
+  .sp-illus-section {
+    order: -1;
+    min-height: 220px;
+    padding: 24px 20px 16px;
+  }
+
+  .sp-logo {
+    top: 14px;
+    right: 16px;
+  }
+
+  .sp-illus-wrap {
+    width: 72%;
+  }
+
+  .sp-form-section {
+    width: 100%;
+    padding: 28px 24px 32px;
+  }
+
+  .sp-title {
+    font-size: 22px;
+  }
+
+  .sp-btn {
+    width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 400px) {
+  .sp-form-section {
+    padding: 22px 16px 28px;
+  }
+
+  .sp-title {
+    font-size: 20px;
+  }
+
+  .sp-illus-wrap {
+    width: 80%;
+  }
+}
+
+/* ════════════════════════════════
+   LOADING MODAL
+════════════════════════════════ */
+.sp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+}
+
+.sp-modal-box {
+  width: 320px;
+  height: 200px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-modal-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-modal-spinner-ring {
+  width: 60px;
+  height: 60px;
+  border: 6px solid #f3f4f6;
+  border-top: 6px solid #9747FF;
+  border-radius: 50%;
+  animation: sp-modal-spin 1s linear infinite;
+}
+
+@keyframes sp-modal-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

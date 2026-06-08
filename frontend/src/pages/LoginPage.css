@@ -1,0 +1,429 @@
+/* ============================================================
+   LOGIN PAGE — Vetri FinTrack  |  Poppins font
+   ============================================================ */
+
+/* ── Page wrapper ── */
+.lp-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(
+    135deg,
+    #4c1d95 0%,
+    #7c3aed 25%,
+    #ea64a0 75%,
+    hsl(343, 78%, 65%) 100%
+  );
+  box-sizing: border-box;
+}
+
+/* ── Main card ── */
+.lp-card {
+  width: 100%;
+  max-width: 900px;
+  background: #ffffff;
+  border-radius: 30px;
+  box-shadow: 0px 20px 60px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  min-height: 560px;
+}
+
+/* ════════════════════════════════
+   LEFT — FORM SECTION
+════════════════════════════════ */
+.lp-form-section {
+  width: 45%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+  box-sizing: border-box;
+}
+
+.lp-form-inner {
+  width: 100%;
+}
+
+/* Title */
+.lp-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.2;
+  margin: 0 0 4px 0;
+}
+
+/* Subtitle */
+.lp-subtitle {
+  font-size: 15px;
+  font-weight: 400;
+  color: #717171;
+  margin: 0 0 28px 0;
+}
+
+/* ── Form ── */
+.lp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Field group ── */
+.lp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Label */
+.lp-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.lp-req {
+  color: #F43F5E;
+  margin-left: 2px;
+}
+
+/* Input wrapper */
+.lp-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Icon */
+.lp-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 15px;
+  color: #B9A9F6;
+  pointer-events: none;
+  transition: color 0.2s;
+  z-index: 1;
+}
+
+/* Input */
+.lp-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 42px;
+  border: 1.5px solid #D3D3D3;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #0F172A;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  box-sizing: border-box;
+}
+
+.lp-input::placeholder {
+  color: #A1A1AA;
+}
+
+.lp-input:focus {
+  border-color: #6C4CF1;
+  box-shadow: 0 0 0 3px rgba(108, 76, 241, 0.12);
+}
+
+.lp-input-wrap:focus-within .lp-icon {
+  color: #6C4CF1;
+}
+
+.lp-field--error .lp-input {
+  border-color: #F43F5E;
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.1);
+}
+
+.lp-input--pw {
+  padding-right: 46px;
+}
+
+/* Eye toggle */
+.lp-eye {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #A1A1AA;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  transition: color 0.2s;
+  z-index: 1;
+}
+
+.lp-eye:hover {
+  color: #6C4CF1;
+}
+
+/* Error */
+.lp-err {
+  font-size: 11px;
+  color: #F43F5E;
+  padding-left: 4px;
+}
+
+/* Forgot password */
+.lp-forgot-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -6px;
+}
+
+.lp-forgot {
+  font-size: 12px;
+  color: #F43F5E;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.lp-forgot:hover {
+  text-decoration: underline;
+}
+
+/* ── Login button ── */
+.lp-btn-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.lp-btn {
+  width: 200px;
+  height: 52px;
+  background: linear-gradient(135deg, #6C4CF1 0%, #9747FF 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(108, 76, 241, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.2s;
+}
+
+.lp-btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+/* Spinner */
+.lp-spinner-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lp-spinner {
+  width: 17px;
+  height: 17px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: lp-spin 0.7s linear infinite;
+}
+
+@keyframes lp-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Signup link ── */
+.lp-signup-text {
+  text-align: center;
+  font-size: 13px;
+  color: #717171;
+}
+
+.lp-signup-link {
+  color: #F43F5E;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lp-signup-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Divider ── */
+.lp-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lp-divider-line {
+  flex: 1;
+  height: 1px;
+  background: #D3D3D3;
+}
+
+.lp-divider-or {
+  font-size: 12px;
+  color: #717171;
+  white-space: nowrap;
+}
+
+/* ── Google button ── */
+.lp-google-btn {
+  width: 100%;
+  height: 50px;
+  background: #ffffff;
+  border: 1.5px solid #D3D3D3;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #0F172A;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.lp-google-btn:hover {
+  border-color: #B9A9F6;
+}
+
+/* ── Footer ── */
+.lp-footer {
+  text-align: center;
+  font-size: 11px;
+  color: #A1A1AA;
+  line-height: 1.6;
+}
+
+.lp-footer-link {
+  color: #6C4CF1;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.lp-footer-link:hover {
+  text-decoration: underline;
+}
+
+/* ════════════════════════════════
+   RIGHT — ILLUSTRATION SECTION
+════════════════════════════════ */
+.lp-illus-section {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #F3E8FF 0%, #FCE7F3 100%);
+  overflow: hidden;
+  padding: 32px 24px;
+  box-sizing: border-box;
+}
+
+.lp-illus-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 55% 40%, rgba(185, 169, 246, 0.3) 0%, transparent 65%),
+    radial-gradient(ellipse at 35% 70%, rgba(244, 63, 94, 0.08) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Logo top right ── */
+.lp-logo {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.lp-logo-img {
+  width: 220px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.lp-logo-text {
+  display: none;
+}
+
+.lp-logo-vetri {
+  color: #0F172A;
+}
+
+.lp-logo-fin {
+  color: #F43F5E;
+}
+
+/* ── Illustration ── */
+.lp-illus-wrap {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lp-illus-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 16px 40px rgba(108, 76, 241, 0.15));
+}
+
+/* ════════════════════════════════
+   RESPONSIVE
+════════════════════════════════ */
+@media (max-width: 900px) {
+  .lp-card { max-width: 700px; }
+  .lp-form-section { padding: 36px 28px; }
+  .lp-title { font-size: 22px; }
+}
+
+@media (max-width: 680px) {
+  .lp-page { padding: 16px 10px; align-items: flex-start; }
+  .lp-card {
+    flex-direction: column;
+    max-width: 480px;
+    margin: 0 auto;
+    border-radius: 20px;
+    min-height: unset;
+  }
+  .lp-illus-section { order: -1; min-height: 220px; padding: 24px 20px 16px; }
+  .lp-logo { top: 14px; right: 16px; }
+  .lp-illus-wrap { width: 72%; }
+  .lp-form-section { width: 100%; padding: 28px 24px 32px; }
+  .lp-btn { width: 100%; }
+}
+
+@media (max-width: 400px) {
+  .lp-form-section { padding: 22px 16px 28px; }
+  .lp-title { font-size: 20px; }
+  .lp-illus-wrap { width: 80%; }
+}

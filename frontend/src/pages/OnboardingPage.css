@@ -1,0 +1,352 @@
+/* ============================================================
+   ONBOARDING PAGE — Vetri FinTrack
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+.ob-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #F8F8F8;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── Logo ── */
+.ob-logo {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+  margin-left: 50px;
+  margin-bottom: 10px;
+}
+
+.ob-logo-img {
+  width: 220px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.ob-logo-text {
+  display: none;
+}
+
+.ob-logo-vetri { color: #0F172A; }
+.ob-logo-fin   { color: #F43F5E; }
+
+/* ── Main Content ── */
+.ob-main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 20px 20px;
+}
+
+/* ── Heading ── */
+.ob-heading {
+  text-align: center;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ob-title {
+  font-size: 30px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.ob-subtitle {
+  font-size: 16px;
+  color: #6B7280;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* ── Card wrapper (gradient border) ── */
+.ob-card-wrap {
+  width: 550px;
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(90deg, #F43F5E, #6C4CF1);
+  padding: 3px;
+  border-radius: 20px;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.12);
+  margin-bottom: 20px;
+}
+
+/* ── Card ── */
+.ob-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Question ── */
+.ob-question {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0F172A;
+  text-align: center;
+  margin: 0 0 20px 0;
+  line-height: 1.4;
+}
+
+/* ── Choice options (Salary / Business) ── */
+.ob-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.ob-option {
+  width: 100%;
+  height: 70px;
+  background: #ffffff;
+  border: 1px solid #D3D3D3;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #111827;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ob-option:hover        { border-color: #6C4CF1; color: #6C4CF1; }
+.ob-option--selected    { background: #6C4CF1; border-color: #6C4CF1; color: #fff; font-weight: 600; }
+
+/* ── Checkbox options (no box around each item) ── */
+.ob-checkbox-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+  width: 100%;
+  padding-left: 40px;
+}
+
+.ob-checkbox-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.ob-checkbox-option--selected .ob-checkbox-text {
+  color: #6C4CF1;
+  font-weight: 600;
+}
+
+.ob-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: #6C4CF1;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.ob-checkbox-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: #0F172A;
+}
+
+/* ── Input section ── */
+.ob-input-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.ob-input-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #0F172A;
+}
+
+.ob-amount-input {
+  width: 280px;
+  height: 55px;
+  border: 1px solid #D3D3D3;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  text-align: center;
+  color: #111827;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.ob-amount-input:focus { border-color: #6C4CF1; }
+
+/* ── Form grid ── */
+.ob-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.ob-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+
+.ob-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ob-form-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #0F172A;
+}
+
+.ob-form-input,
+.ob-form-select {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #D3D3D3;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #111827;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.ob-form-input:focus,
+.ob-form-select:focus  { border-color: #6C4CF1; }
+.ob-form-input::placeholder { color: #A1A1AA; }
+
+/* ── Action buttons ── */
+.ob-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.ob-btn-back {
+  width: 140px;
+  height: 46px;
+  background: #ffffff;
+  border: 1px solid #D3D3D3;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #717171;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.ob-btn-back:disabled            { opacity: 0.4; cursor: not-allowed; }
+.ob-btn-back:not(:disabled):hover { border-color: #6C4CF1; color: #6C4CF1; }
+
+.ob-btn-continue {
+  width: 140px;
+  height: 46px;
+  background: linear-gradient(135deg, #6C4CF1 0%, #9747FF 100%);
+  border: none;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.ob-btn-skip {
+  width: 100px;
+  height: 46px;
+  background: #ffffff;
+  border: 1px solid #D3D3D3;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #717171;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.ob-btn-skip:hover { border-color: #6C4CF1; color: #6C4CF1; }
+
+/* ── Footer ── */
+.ob-footer {
+  text-align: center;
+  padding: 10px 0 20px;
+  flex-shrink: 0;
+  background: #F8F8F8;
+}
+
+.ob-footer-copy {
+  font-size: 12px;
+  color: #666;
+  margin: 0 0 8px 0;
+}
+
+.ob-footer-links {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ob-footer-links span {
+  font-size: 12px;
+  color: #666;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.ob-footer-links span:hover { color: #6C4CF1; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .ob-card-wrap { width: 95%; }
+  .ob-logo      { margin-left: 20px; }
+  .ob-title     { font-size: 24px; }
+  .ob-options   { grid-template-columns: 1fr; }
+  .ob-form-row  { grid-template-columns: 1fr; }
+  .ob-actions   { flex-direction: column; align-items: center; }
+  .ob-btn-back,
+  .ob-btn-continue,
+  .ob-btn-skip  { width: 100%; }
+  .ob-amount-input { width: 100%; }
+  .ob-checkbox-options { padding-left: 20px; }
+}

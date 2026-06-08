@@ -1,0 +1,31 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root {
+  --primary: #6C4CF1;
+  --secondary: #F43F5E;
+  --accent: #10B981;
+  --blue: #3A57EB;
+  --yellow: #FACC15;
+  --light-purple: #B9A9F6;
+  --purple: #9747FF;
+  --dark-yellow: #D49307;
+  --dark-red: #C51D3A;
+  --dark-green: #069264;
+  --deep-red: #8C0D23;
+  --deep-purple: #4F0CA7;
+  --brown: #994810;
+  --mint: #D4FFF1;
+  --light-gray: #F3F4F6;
+  --gray: #D3D3D3;
+  --text-gray: #717171;
+}

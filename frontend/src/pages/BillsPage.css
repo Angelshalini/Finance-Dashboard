@@ -1,0 +1,464 @@
+/* ============================================================
+   BILLS PAGE — Vetri FinTrack
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.bp-root {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+  background: url(../assets/images/images/dashboard-bg\ .png);
+}
+
+/* ── SIDEBAR ── */
+.bp-sidebar {
+  width: 190px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0947f0 0%, #0c56f5 35%, #4F46E5 65%, #5d0bec 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 20px;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+}
+
+.bp-sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: #ffffff;
+  margin-bottom: 0;
+  position: relative;
+  border-radius: 16px 16px 0 0;
+}
+
+.bp-logo-wave {
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  display: block;
+  z-index: 1;
+}
+
+.bp-logo-img { width: 130px; height: auto; object-fit: contain; flex-shrink: 0; display: block; }
+
+.bp-logo-text {
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.bp-logo-vetri { color: #ffffff; }
+.bp-logo-fin   { color: #ffffff; }
+
+.bp-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 0 0;
+}
+
+.bp-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.65);
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  text-align: left;
+  width: 100%;
+  position: relative;
+}
+
+.bp-nav-item:hover { background: rgba(255,255,255,0.1); color: #ffffff; }
+.bp-nav-item--active {
+  background: rgba(255,255,255,0.15);
+  color: #ffffff;
+  font-weight: 600;
+}
+.bp-nav-item--active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: #ffffff;
+  border-radius: 0 4px 4px 0;
+}
+.bp-nav-icon {
+  font-size: 16px;
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.12);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.bp-nav-item--active .bp-nav-icon { background: rgba(255,255,255,0.25); }
+.bp-nav-label { font-size: 13px; }
+
+.bp-logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 24px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.75);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.bp-logout:hover { color: #ffffff; }
+
+/* ── MAIN ── */
+.bp-main {
+  margin-left: 190px;
+  flex: 1;
+  padding: 20px 24px;
+  overflow-y: auto;
+}
+
+/* ── Top Bar ── */
+.bp-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.bp-page-title { font-size: 24px; font-weight: 700; color: #111827; }
+.bp-page-sub   { font-size: 13px; color: #6B7280; margin-top: 2px; }
+
+.bp-topbar-right { display: flex; align-items: center; gap: 12px; }
+
+.bp-notif-btn {
+  width: 40px; height: 40px;
+  border-radius: 12px; background: #EDE9FE;
+  border: none; font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: #6C4CF1; position: relative;
+}
+
+.bp-notif-badge {
+  position: absolute; top: 6px; right: 6px;
+  width: 8px; height: 8px;
+  background: #F43F5E; border-radius: 50%;
+  border: 2px solid #ffffff;
+}
+
+.bp-share-btn {
+  width: 40px; height: 40px;
+  border-radius: 12px; background: #EDE9FE;
+  border: none; font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: #6C4CF1;
+}
+
+.bp-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%; object-fit: cover;
+  border: 2px solid #6C4CF1;
+}
+
+.bp-username { font-size: 15px; font-weight: 600; color: #111827; }
+
+/* ── Summary Cards ── */
+.bp-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.bp-summary-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+}
+
+.bp-summary-card::after {
+  display: none;
+}
+
+.bp-card-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 55px;
+  pointer-events: none;
+}
+
+.bp-summary-info { flex: 1; }
+.bp-summary-label { font-size: 13px; color: #6B7280; font-weight: 500; margin-bottom: 6px; }
+.bp-summary-value { font-size: 22px; font-weight: 700; color: #111827; margin-bottom: 4px; }
+.bp-summary-value--blue   { color: #6C4CF1; }
+.bp-summary-value--green  { color: #10B981; }
+.bp-summary-value--red    { color: #F43F5E; }
+.bp-summary-sub { font-size: 12px; color: #9CA3AF; }
+
+.bp-summary-icon {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; flex-shrink: 0;
+}
+
+.bp-summary-icon--blue   { background: #EDE9FE; color: #6C4CF1; }
+.bp-summary-icon--green  { background: #D1FAE5; color: #10B981; }
+.bp-summary-icon--red    { background: #FFE4E6; color: #F43F5E; }
+
+/* ── Section Card ── */
+.bp-section-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.bp-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.bp-section-title { font-size: 18px; font-weight: 700; color: #111827; }
+
+.bp-add-btn {
+  height: 44px;
+  padding: 0 20px;
+  background: linear-gradient(135deg, #6C4CF1, #9747FF);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.bp-add-btn:hover { opacity: 0.88; }
+
+/* ── Bills List ── */
+.bp-bills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bp-bill-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: #F9FAFB;
+  border-radius: 16px;
+  border: 1px solid #F3F4F6;
+}
+
+.bp-bill-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.bp-bill-icon-wrap {
+  width: 50px; height: 50px;
+  border-radius: 12px;
+  background: #FFF7ED;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.bp-bill-icon { width: 34px; height: 34px; object-fit: contain; }
+
+.bp-bill-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.bp-bill-name { font-size: 15px; font-weight: 600; color: #111827; }
+
+.bp-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.bp-status--paid    { background: #D1FAE5; color: #059669; }
+.bp-status--pending { background: #FEF3C7; color: #D97706; }
+.bp-status--expired { background: #FFE4E6; color: #F43F5E; }
+
+.bp-bill-id  { font-size: 12px; color: #6B7280; margin-bottom: 2px; }
+.bp-bill-due { font-size: 12px; color: #6B7280; }
+
+.bp-bill-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.bp-bill-amount { font-size: 16px; font-weight: 700; }
+.bp-bill-amount--paid    { color: #10B981; }
+.bp-bill-amount--pending { color: #F43F5E; }
+
+.bp-paynow-btn {
+  background: linear-gradient(135deg, #6C4CF1, #9747FF);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 24px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.bp-paynow-btn:hover { opacity: 0.88; }
+
+/* ── Footer ── */
+.bp-footer {
+  text-align: center;
+  padding: 16px 0 8px;
+  font-size: 12px;
+  color: #9CA3AF;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bp-footer-links { display: flex; gap: 20px; justify-content: center; }
+.bp-footer-links span { cursor: pointer; color: #6B7280; transition: color 0.2s; }
+.bp-footer-links span:hover { color: #6C4CF1; }
+
+/* ── Modal ── */
+.bp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.bp-modal {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px;
+  width: 520px;
+  max-width: 95vw;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.bp-modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 24px;
+}
+
+.bp-modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.bp-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bp-modal-field label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.bp-modal-field input,
+.bp-modal-field select {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #111827;
+  background: #F9FAFB;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.bp-modal-field input:focus,
+.bp-modal-field select:focus { border-color: #6C4CF1; }
+
+.bp-modal-field input::placeholder { color: #A1A1AA; }
+
+.bp-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.bp-modal-back {
+  width: 120px; height: 46px;
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6B7280;
+  cursor: pointer;
+}
+
+.bp-modal-add {
+  width: 120px; height: 46px;
+  background: linear-gradient(135deg, #6C4CF1, #9747FF);
+  border: none;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+}
